@@ -14,7 +14,7 @@ Options -Indexes
 </FilesMatch>
 
 # Главная страница папки
-DirectoryIndex index.html
+DirectoryIndex index.html index.php
 AddDefaultCharset utf-8
 
 <IfModule mod_mime.c>

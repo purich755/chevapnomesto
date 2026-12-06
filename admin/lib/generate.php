@@ -116,6 +116,33 @@ function write_content(): void
 {
     atomic_write(SITE_ROOT . '/js/content.js', build_content());
     write_seo();
+    bust_assets();
+}
+
+/**
+ * Метка версии у CSS и JS в HTML: href="css/style.css?v=1a2b3c4d".
+ * На хостинге статику отдаёт nginx с кэшем на недели, и без метки браузер
+ * показывал бы старые цены. Метка — по содержимому файла, меняется только если файл изменился.
+ */
+function bust_assets(): void
+{
+    foreach (['index.html', 'menu.html'] as $page) {
+        $path = SITE_ROOT . '/' . $page;
+        $html = @file_get_contents($path);
+        if ($html === false) continue;
+        $new = preg_replace_callback(
+            '#(src|href)="((?:css|js)/[A-Za-z0-9_./-]+\.(?:css|js))(?:\?v=[0-9a-f]*)?"#',
+            function ($m) {
+                $file = SITE_ROOT . '/' . $m[2];
+                if (!is_file($file)) return $m[0];
+                return $m[1] . '="' . $m[2] . '?v=' . substr(md5_file($file), 0, 8) . '"';
+            },
+            $html
+        );
+        if ($new !== null && $new !== $html) {
+            try { atomic_write($path, $new); } catch (AppError $e) { error_log('[assets] ' . $e->getMessage()); }
+        }
+    }
 }
 
 /* ─────────────────────────────────────────────────────────────
