@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /data/_backups/
+
+Sitemap: https://chevapnomesto.ru/sitemap.xml

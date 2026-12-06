@@ -54,10 +54,10 @@ function atomic_write(string $path, string $content): void
 {
     $dir = dirname($path);
     if (!is_dir($dir) || !is_writable($dir)) {
-        throw new AppError('Нет прав на запись в папку ' . basename($dir) . '/. Попросите разработчика выставить права (см. ADMIN_SETUP.md).', 500);
+        throw new AppError('Нет прав на запись в папку ' . basename($dir) . '/. Сообщите разработчику — нужно выставить права на запись.', 500);
     }
     if (is_file($path) && !is_writable($path)) {
-        throw new AppError('Нет прав на запись в файл ' . basename($path) . '. Попросите разработчика выставить права (см. ADMIN_SETUP.md).', 500);
+        throw new AppError('Нет прав на запись в файл ' . basename($path) . '. Сообщите разработчику — нужно выставить права на запись.', 500);
     }
     $tmp = $dir . '/.' . basename($path) . '.' . bin2hex(random_bytes(4)) . '.tmp';
     $fh = @fopen($tmp, 'wb');
@@ -81,7 +81,7 @@ function with_lock(callable $fn)
 {
     $lock = store_dir() . '/.write.lock';
     $fh = @fopen($lock, 'c');
-    if (!$fh) throw new AppError('Нет прав на запись в папку резервных копий. Попросите разработчика выставить права (см. ADMIN_SETUP.md).', 500);
+    if (!$fh) throw new AppError('Нет прав на запись в папку резервных копий. Сообщите разработчику — нужно выставить права на запись.', 500);
     try {
         if (!flock($fh, LOCK_EX)) throw new AppError('Файлы сейчас заняты, попробуйте ещё раз через минуту.', 503);
         return $fn();

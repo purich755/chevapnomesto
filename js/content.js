@@ -7,6 +7,7 @@
    ───────────────────────────────────────────────────────────── */
 
 const CONTACTS = {
+    "site": "https://chevapnomesto.ru/",
     "city": "Самара",
     "points": [
         {

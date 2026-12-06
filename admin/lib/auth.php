@@ -84,7 +84,7 @@ function login_reset(): void
 function try_login(string $password): array
 {
     $hash = (string) cfg('password_hash', '');
-    if ($hash === '') return ['ok' => false, 'msg' => 'Пароль ещё не задан. Разработчику: см. ADMIN_SETUP.md, раздел «Пароль».'];
+    if ($hash === '') return ['ok' => false, 'msg' => 'Пароль ещё не задан. Его задаёт разработчик командой php admin/tools/set-password.php.'];
     $wait = login_wait();
     if ($wait > 0) return ['ok' => false, 'msg' => 'Слишком много попыток. Попробуйте через ' . max(1, (int) ceil($wait / 60)) . ' мин.'];
     if ($password !== '' && password_verify($password, $hash)) {
