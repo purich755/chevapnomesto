@@ -9,6 +9,11 @@
 const CONTACTS = {
     "site": "https://chevapnomesto.ru/",
     "city": "Самара",
+    "legal": {
+        "name": "ИП Волошина Эльвира Рашитовна",
+        "inn": "631208363699",
+        "ogrnip": "325632700136231"
+    },
     "points": [
         {
             "address": "ул. Спортивная, 3-5",

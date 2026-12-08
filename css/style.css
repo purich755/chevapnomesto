@@ -1338,6 +1338,11 @@ h1, h2, h3, .arkhip {
   text-transform: uppercase;
   color: var(--w-45);
 }
+/* Реквизиты продавца — обычным регистром, чтобы цифры читались */
+.footer__legal { text-transform: none; letter-spacing: .02em; }
+/* справа плавает индикатор прокрутки (пламя со счётчиком) — реквизиты под него не заходят */
+@media (min-width: 1181px) { .footer__bottom { padding-right: calc(var(--pad) + 110px); } }
+@media (max-width: 1180px) { .footer__bottom { padding-bottom: calc(110px + env(safe-area-inset-bottom)); } }
 
 /* ═══════════════ АДАПТИВ ═══════════════ */
 @media (max-width: 1180px) {

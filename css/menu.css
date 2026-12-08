@@ -638,6 +638,7 @@ p, h1, h2, h3 { margin: 0; }
 /* охранное поле логотипа */
 .mf img { width: clamp(140px, 16vw, 200px); margin: 20px; }
 .mf a:hover { color: var(--white); }
+.mf__legal { margin: 0; max-width: 60ch; letter-spacing: .02em; text-transform: none; opacity: .8; }
 
 /* Плавающая кнопка заказа — только на телефоне */
 .fab {

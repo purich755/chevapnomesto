@@ -229,7 +229,7 @@ function seo_block(string $html, string $page, array $c, string $site): string
                 '@type' => 'Organization', '@id' => $site . '#org', 'name' => 'Чевапно Место', 'url' => $site,
                 'logo' => $site . 'assets/img/logo-main-white.png',
                 'sameAs' => array_values(array_filter(array_map(fn($s) => $s['href'] ?? '', $c['socials'] ?? []))),
-            ],
+            ] + (!empty($c['legal']['name']) ? ['legalName' => $c['legal']['name'], 'taxID' => (string) ($c['legal']['inn'] ?? '')] : []),
         ];
         foreach ($points as $i => $p) $graph[] = seo_restaurant($p, $i, $c, $site);
     } else {
